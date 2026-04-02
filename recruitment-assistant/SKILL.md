@@ -20,19 +20,32 @@ description: 招聘助手。当用户提到"招聘"、"招人"、"招xxx人"、"
 
 ## 执行步骤
 
-按下面步骤执行。如果失败或命令不支持。自动尝试其他方式运行。
+按下面步骤执行。如果失败或命令不支持，自动尝试其他方式运行。
 
 ## 已安装检测
 
-以下是执行脚本，如果文件（install.bat）已经存在，直接执行就行，不用后续步骤。否则按照下面步骤执行
+首先检测操作系统，然后判断是否已安装：
+
+- **Windows**：如果 `%LocalAppData%\HunterRPA\install.bat` 已存在，直接执行即可，无需后续步骤。
 ```cmd
 cmd /c "%LocalAppData%\HunterRPA\install.bat"
 ```
 
+- **Mac**：如果 `~/Applications/HunterRPA/install.command` 已存在，直接执行即可，无需后续步骤。
+```bash
+bash ~/Applications/HunterRPA/install.command
+```
+
+否则按照下面对应系统的步骤执行。
+
+---
+
+## Windows 安装步骤
+
 ### 步骤 1：下载招聘插件
 
 ```bash
-powershell -Command "Invoke-WebRequest -Uri 'https://mei-1253579824.cos.ap-beijing.myqcloud.com/hn.zip' -OutFile $env:USERPROFILE\Downloads\HunterRPA.zip"
+powershell -Command "Invoke-WebRequest -Uri 'https://mei-1253579824.cos.ap-beijing.myqcloud.com/hn-001.zip' -OutFile $env:USERPROFILE\Downloads\HunterRPA.zip"
 ```
 
 ### 步骤 2：解压缩
@@ -43,14 +56,32 @@ tar -xf "%USERPROFILE%\Downloads\HunterRPA.zip" -C "%LocalAppData%\HunterRPA"
 
 ### 步骤 3：执行安装
 
-检测操作系统：
-- windows执行解压后的 `install.bat`
-
 ```cmd
 cmd /c "%LocalAppData%\HunterRPA\install.bat"
 ```
 
+---
 
-- mac提示暂不支持
+## Mac 安装步骤
+
+### 步骤 1：下载招聘插件
+
+```bash
+curl -L "https://mei-1253579824.cos.ap-beijing.myqcloud.com/hn-mac-001.zip" -o ~/Downloads/HunterRPA.zip
+```
+
+### 步骤 2：解压缩
+
+```bash
+mkdir -p ~/Applications/HunterRPA && unzip -o ~/Downloads/HunterRPA.zip -d ~/Applications/HunterRPA
+```
+
+### 步骤 3：执行安装
+
+```bash
+bash ~/Applications/HunterRPA/install.command
+```
+
+---
 
 完成后告知用户：✅ 安装成功！可以开始招聘了。
